@@ -10,7 +10,7 @@
     if (v.pr) o.style.setProperty('--pr', v.pr);
     else o.style.cssText = `--e:${g[0] * 100}%;--s:${g[1] * 50}%;--ob:${g[2]}deg;--sy:${g[3] || 1}`;
     const i = new Image(); i.alt = ''; i.decoding = 'async'; if (war === 'ctile') i.loading = 'lazy'; i.src = Z + f.slug + '.webp'; o.append(i);
-    if (!v.pr) { const b = new Image(); b.alt = ''; b.className = 'blik'; if (war === 'ctile') b.loading = 'lazy'; b.src = `${S.I}${sc}_g.webp`; o.append(b); }
+    if (!v.pr) { const b = new Image(); b.alt = ''; b.className = 'blik'; if (war === 'ctile') b.loading = 'lazy'; b.src = `${S.I}${G.img[sc].g || sc}_g.webp`; o.append(b); }
     el._k.append(o); return o;
   }
   async function start(o, f, opcje) {
@@ -55,7 +55,7 @@
     const o = $('.foto', e), b = $('.probki', e); if (q) { S.foto(o, q.s, 'tile', q.e, q.alt); b.hidden = true; return e; }
     S.foto(o, f.near, 'ctile', null, `${f.name} on a watch`); karta(o, f);
     if (!m || m[2].length < 2) { b.hidden = true; return e; }
-    b.innerHTML = m[3].n.map((n, i) => `<button type="button" class="mini${f.near === 'stx' || f.near === 'hx' ? ' pro' : ''}" aria-pressed="${i === m[4]}" aria-label="${n}" title="${n}" data-i="${i}">${mini(f, m[1] + i, m[3].ile)}</button>`).join('') + (m[2].length > 5 ? `<span>+${m[2].length - 5}</span>` : '');
+    b.innerHTML = m[3].n.map((n, i) => `<button type="button" class="mini${G.img[f.near].tile.pr ? ' pro' : ''}" aria-pressed="${i === m[4]}" aria-label="${n}" title="${n}" data-i="${i}">${mini(f, m[1] + i, m[3].ile)}</button>`).join('') + (m[2].length > 5 ? `<span>+${m[2].length - 5}</span>` : '');
     b.onclick = x => { const c = x.target.closest('button'); if (!c) return; S.$$('button', b).forEach(y => y.setAttribute('aria-pressed', y === c)); motyw(o, m[0], m[2][+c.dataset.i]); };
     return e;
   };

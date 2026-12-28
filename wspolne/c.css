@@ -93,9 +93,9 @@ table{width:100%;border-collapse:collapse}td,th{border-top:1px solid var(--kr);p
 .moj>.zywo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:#000;container-type:inline-size}.moj>.zywo>canvas{position:absolute;inset:0;width:100%;height:100%}
 .moj>.okr{border-radius:50%}.moj>.px1{border-radius:13.4%/12.3%}.moj>.psq{border-radius:2.4%/2.1%}.moj>.okt{clip-path:polygon(var(--c) 0,90% 0,100% 10%,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
 .moj>.mip>canvas{filter:brightness(.94) contrast(.95)}.okienko{position:absolute;border-radius:50%;border:var(--g) solid #050606;box-shadow:inset 0 0 0 1px #55595b}
-#nz{position:absolute;z-index:4;left:50%;bottom:118px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:48px;max-width:calc(100% - 32px);padding:0 20px;background:rgba(10,22,19,.82);box-shadow:0 0 0 1px rgba(238,240,234,.35);white-space:nowrap;cursor:pointer}#nz:hover{box-shadow:0 0 0 1px var(--jas)}#nz span{color:var(--cich)}
+#nz{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;padding:0 20px;background:var(--tlo);border-bottom:1px solid var(--kr);white-space:nowrap;cursor:pointer}#nz:hover select{text-decoration:underline;text-underline-offset:.3em}#nz span{color:var(--cich)}
 #nz select{appearance:none;min-width:0;min-height:48px;padding-right:24px;font-weight:600;cursor:pointer;text-overflow:ellipsis;background:linear-gradient(45deg,transparent 50%,var(--or) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--or) 50%) right 0 center/6px 6px no-repeat}#nz :is(option,optgroup){color:#111;background:#fff;font-weight:400}
-@media(max-width:760px){.czolo .lewa .foto{height:88vw}.moj{height:138%}#nz{bottom:10px;min-height:44px;padding:0 14px;font-size:16px}#nz select{min-height:44px}}
+@media(max-width:760px){.czolo .lewa .foto{height:88vw}.moj{height:138%}#nz{height:52px;justify-content:space-between;font-size:16px}#nz select{min-height:44px}}
 body:has(.foto.wlasny) .mipn{display:none}
 
 /* ---- czytelność (28.12.2026): najpierw zegarek, potem grupa, potem jedna tarcza ---- */
@@ -130,7 +130,7 @@ body:has(.foto.wlasny) .mipn{display:none}
 .podobne .ng{margin:0 0 26px;flex-wrap:wrap}
 .kasa{position:fixed;inset:auto 0 0;z-index:7;display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:12px 56px calc(12px + env(safe-area-inset-bottom));background:#0a1613;border-top:1px solid var(--kr);transform:translateY(101%);transition:transform .3s}.kasa.jest{transform:none}.kasa>b{margin-right:auto;font:400 26px Marcellus,serif}.kasa .proba{display:flex;align-items:center;min-height:50px;padding:0 20px;border:1px solid var(--jas);text-decoration:none;font-weight:600}.kasa .proba:hover{background:var(--jas);color:var(--tlo)}.kasa .kup{width:auto;min-height:50px;padding:0 20px}
 .str .dol{padding-bottom:140px}
-@media(min-width:761px){#nz{bottom:100px}}
+@media(min-width:761px){.czolo .lewa #nz+.foto{height:calc(100svh - 64px)}}
 @media(max-width:760px){
  .zakl{top:88vw;gap:0;justify-content:space-between}.zakl button{flex:1;font-size:18px;min-height:52px}#panel .ng .ster button{padding:0 14px}
  .kasa{padding:10px 20px calc(10px + env(safe-area-inset-bottom));gap:10px}.kasa>b{display:none}.kasa a{flex:1}.kasa .kup{justify-content:center;gap:10px;padding:0 10px}.kasa .proba{justify-content:center;padding:0 10px}.kasa .kup span{white-space:nowrap}

@@ -35,7 +35,7 @@ async function zmien(){const n=++nr,d=naj(),st=Q;if(st){ust={};for(const k in st
  if(!x)return;if(n!==nr){x.q.koniec();if(x.w)x.w.remove();return}
  if(st&&st!==x.q)st.koniec();if(M)M.remove();M=x.w;sc.classList.toggle('wlasny',!!M);if(M)requestAnimationFrame(()=>x.w.classList.add('jest'));
  Q=x.q;P=x.P;o=x.o;window.zegar=Q;buduj();wybor()}
-function wybor(){let e=$('#nz');if(!e){e=document.createElement('label');e.id='nz';sc.append(e);
+function wybor(){let e=$('#nz');if(!e){e=document.createElement('label');e.id='nz';W?sc.before(e):$('.lewa').after(e);
   e.innerHTML=`<span>See it on</span><select aria-label="See it on your watch"><option value="">Choose your watch</option><option value="f">In the photograph</option>${G.models.map(([g,l])=>{const m=l.filter(([n,i])=>G.zeg[i]&&i in P.mod&&S.fit(f,{id:i}).app);return m.length?`<optgroup label="${g}">${m.map(([n,i,s])=>`<option value="${esc(n)}" data-id="${i}" data-s="${s}">${esc(n)}</option>`).join('')}</optgroup>`:''}).join('')}</select>`;
   $('select',e).onchange=x=>{const s=x.target,q=s.selectedOptions[0];if(!s.value||s.value==='f'){foto1=true;zmien()}else S.set({label:s.value,id:q.dataset.id,ekran:q.dataset.s})}}
  const s=$('select',e);s.options[1].hidden=!M;s.value=M?S.dev.label:''}

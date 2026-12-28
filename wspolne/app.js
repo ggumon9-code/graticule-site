@@ -192,7 +192,7 @@
     else $$('[data-wybor] select').forEach(s => { s.value = dev ? (dev.id === '-' ? '-' : dev.label) : ''; });
   });
   /* Licznik wejść (GoatCounter, bez ciasteczek). Pusty kod = wyłączony. Adres z ?ja na końcu wyłącza liczenie w tej przeglądarce na stałe, ?ja=0 włącza. */
-  const LICZNIK = '';
+  const LICZNIK = 'graticule';
   (() => {
     const ja = new URLSearchParams(location.search).get('ja'); let moje = ja !== null && ja !== '0';
     try { if (ja === '0') localStorage.removeItem('gr-nie-licz'); else if (moje) localStorage.setItem('gr-nie-licz', '1'); moje = moje || localStorage.getItem('gr-nie-licz') === '1'; } catch (e) { /* bez pamięci działa sam adres */ }

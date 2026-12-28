@@ -27,7 +27,7 @@
     o.className = 'zywo ' + { r: g[2] === 448 ? 'px1' : 'psq', s: 'okt' }[g[4] === 'r' && g[2] !== g[3] ? 'r' : g[4]] + (g[5] < 16 ? ' mip' : ''); if (g[4] === 'r' && g[2] === g[3]) o.className = 'zywo okr' + (g[5] < 16 ? ' mip' : '');
     o.style.cssText = `width:${g[0]}%;height:${g[1]}%`; w.append(im, o); el.append(w); await im.decode().catch(() => {});
     const war = n < 0 ? null : `${f.slug}_${n}`, q = await start(o, f, Object.assign({}, opcje, { war })); if (!q) { w.remove(); return null; }
-    const sub = q.E.sub; if (sub && g[4] === 's') { const c = g[2] === 176 ? 23.3 : 14.6, r = document.createElement('i'), k = sub[2] * .2; r.className = 'okienko'; r.style.cssText = `left:${(sub[0] - k) / g[2] * 100}%;top:${(sub[1] - k) / g[3] * 100}%;width:${(sub[2] + 2 * k) / g[2] * 100}%;height:${(sub[3] + 2 * k) / g[3] * 100}%;--g:${k / g[2] * 100}cqw`; o.style.setProperty('--c', c + '%'); o.append(r); }
+    const sub = q.E.sub; if (sub && g[4] === 's') { const c = g[2] === 176 ? 23.3 : 14.6, r = document.createElement('i'), k = sub[2] * (g[2] === 176 ? .2 : .16); r.className = 'okienko'; r.style.cssText = `left:${(sub[0] - k) / g[2] * 100}%;top:${(sub[1] - k) / g[3] * 100}%;width:${(sub[2] + 2 * k) / g[2] * 100}%;height:${(sub[3] + 2 * k) / g[3] * 100}%;--g:${k / g[2] * 100}cqw;--pl:${/^instinct2/.test(d.id) ? '#474948' : '#2f3031'};--li:${d.id === 'instinct3solar45mm' ? '#c2481c' : '#8b8f8e'}`; o.style.setProperty('--c', c + '%'); o.append(r); }
     return { q, o, w, P: Object.assign({}, P, war ? window.ZYWE[war] : null) };
   }
   const obraz = o => { const c = $('canvas', o); if (c && o._img) c.replaceWith(o._img); };

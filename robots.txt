@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://graticule.larklock.com/sitemap.xml

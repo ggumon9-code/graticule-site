@@ -1,0 +1,56 @@
+@font-face{font-family:"Inter Tight";src:url(fonts/intertight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Marcellus;src:url(fonts/marcellus.woff2) format("woff2");font-weight:400;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+img,video{display:block;max-width:100%}
+button,select{font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #ff6a1f;outline-offset:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Zdjęcie z podmienianym ekranem: .kadr wypełnia ramkę jak object-fit:cover, zegarek trzyma się punktu --ox/--oy,
+   a .ekran siedzi w procentach zdjęcia, więc zawsze trafia w szkło. */
+.foto{position:relative;overflow:hidden;container-type:size;background:#1a332c}
+.foto .kadr{
+  --w:max(100cqw,calc(100cqh*var(--r)));
+  --W:calc(var(--w)*var(--z,1));
+  --H:calc(var(--W)/var(--r));
+  position:absolute;width:var(--W);height:var(--H);
+  left:clamp(calc(100cqw - var(--W)),calc(100cqw*var(--ox,.5) - var(--W)*var(--cx)/100),0px);
+  top:clamp(calc(100cqh - var(--H)),calc(100cqh*var(--oy,.5) - var(--H)*var(--cy)/100),0px)}
+.foto .kadr.czeka>:not(:first-child),.foto .kadr.czeka>.zywo *{visibility:hidden!important}
+.foto .kadr>img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.foto .kadr>.ekran{
+  inset:auto;left:calc(var(--cx)*1%);top:calc(var(--cy)*1%);width:calc(var(--d)*1%);height:auto;aspect-ratio:1;
+  transform:translate(-50%,-50%);transition:opacity .45s ease;
+  -webkit-mask:radial-gradient(closest-side,#000 95%,transparent 100%);mask:radial-gradient(closest-side,#000 95%,transparent 100%)}
+
+.znak{display:inline-flex;align-items:center;gap:.6em;text-decoration:none}
+.znak svg{width:1.75em;height:1.75em}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary span::after{content:"  +"}details[open]>summary span::after{content:"  −"}
+.film-r{position:relative}.film-r video{cursor:pointer}
+.graj{position:absolute;left:clamp(20px,4vw,56px);bottom:clamp(20px,5vw,60px);display:flex;gap:14px;align-items:center;min-height:52px;padding:0 24px;background:#f4f2ed;color:#12151b;font-weight:600}
+.graj:hover{background:#fff}.graj i{font-style:normal;font-weight:400}
+.probki{display:flex;flex-wrap:wrap;gap:10px}
+.probki button{width:46px;height:46px;border-radius:50%;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(128,128,128,.4);transition:box-shadow .2s}
+.probki button img{position:absolute;width:112%;max-width:none;left:-6%;top:-6%}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* żywy ekran (wspolne/zywo.js): w tym samym miejscu zdjęcia co .ekran */
+.kadr>.zywo{position:absolute;left:calc(var(--cx)*1%);top:calc(var(--cy)*1%);width:calc(var(--d)*1%);aspect-ratio:1;transform:translate(-50%,-50%) scaleY(var(--sy,1)) rotate(var(--ob,0deg));overflow:hidden;clip-path:circle(var(--s) at 50% 50%)}
+.kadr>.zywo>:is(canvas,img){position:absolute;max-width:none;width:var(--e);height:var(--e);left:calc(50% - var(--e)/2);top:calc(50% - var(--e)/2);border-radius:50%}
+.kadr>.zywo.kwadr>:is(canvas,img){border-radius:0}
+.kadr>.zywo>.blik{width:100%;height:100%;left:0;top:0;pointer-events:none;border-radius:0;transform:rotate(calc(-1*var(--ob,0deg))) scaleY(calc(1/var(--sy,1)))}
+.kadr>.zywo.prost{background:#000;aspect-ratio:var(--pr);clip-path:inset(0 round 5.5%/4.7%);transform:translate(-50%,-50%)}
+.kadr>.zywo.prost>:is(canvas,img){width:94%;height:auto;left:3%;top:50%;transform:translateY(-50%);border-radius:0}
+.mini{display:block;position:relative;overflow:hidden;border-radius:50%;background:#000}.mini>img{position:absolute;max-width:none}

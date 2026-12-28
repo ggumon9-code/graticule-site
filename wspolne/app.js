@@ -178,7 +178,7 @@
   const STOPKA = `<p>Graticule faces are sold only in Garmin’s Connect IQ Store. You buy and install them there, and we never see your card. Prices are in US dollars; the store shows your local price.</p>
 <p>The screens are the watch faces themselves, running in your browser with sample data. The scenes around them are digitally created.</p>
 <p>Garmin, fēnix, epix, Forerunner, Venu, vívoactive, Instinct, Enduro, MARQ, tactix, quatix, Descent, Approach, D2, Connect IQ and Body Battery are trademarks of Garmin Ltd. or its subsidiaries. Graticule is an independent developer.</p>
-<p class="kon"><a href="mailto:hello@larklock.com">hello@larklock.com</a><a href="https://larklock.com/">Larklock, the studio behind Graticule</a><span>No cookies, no tracking</span></p>`;
+<p class="kon"><a href="mailto:hello@larklock.com">hello@larklock.com</a><a href="https://larklock.com/">Larklock, the studio behind Graticule</a><span>No cookies. We count visits, not visitors’ details</span></p>`;
 
   document.addEventListener('click', e => {
     const m = e.target.closest('[data-mimo]');
@@ -191,6 +191,23 @@
     if (e.persisted && JSON.stringify(z) !== JSON.stringify(dev)) set(z);
     else $$('[data-wybor] select').forEach(s => { s.value = dev ? (dev.id === '-' ? '-' : dev.label) : ''; });
   });
+  /* Licznik wejść (GoatCounter, bez ciasteczek). Pusty kod = wyłączony. Adres z ?ja na końcu wyłącza liczenie w tej przeglądarce na stałe, ?ja=0 włącza. */
+  const LICZNIK = '';
+  (() => {
+    const ja = new URLSearchParams(location.search).get('ja'); let moje = ja !== null && ja !== '0';
+    try { if (ja === '0') localStorage.removeItem('gr-nie-licz'); else if (moje) localStorage.setItem('gr-nie-licz', '1'); moje = moje || localStorage.getItem('gr-nie-licz') === '1'; } catch (e) { /* bez pamięci działa sam adres */ }
+    if (ja !== null) document.addEventListener('DOMContentLoaded', () => {
+      const i = document.createElement('div'); i.setAttribute('role', 'status'); i.textContent = moje ? 'Twoje wejścia nie są liczone w tej przeglądarce.' : 'Wejścia z tej przeglądarki są znowu liczone.';
+      i.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:99;margin:auto;max-width:420px;padding:14px 18px;border-radius:10px;background:#f1efe6;color:#10201b;font:600 16px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px #0008';
+      document.body.append(i); setTimeout(() => i.remove(), 6000); });
+    if (!LICZNIK || moje || navigator.webdriver || location.hostname !== 'graticule.larklock.com') return;
+    const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = `https://${LICZNIK}.goatcounter.com/count`; document.head.append(s);
+    const licz = (path, title) => { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); };
+    const tarcza = () => (by[document.documentElement.dataset.f] || {}).name || 'strona główna';
+    document.addEventListener('click', e => { const a = e.target.closest('a[href*="apps.garmin.com"]'); if (a) licz('sklep: ' + tarcza(), 'Kliknięcie do sklepu Garmina'); }, true);
+    document.addEventListener('change', e => { const w = e.target; if (w.matches && w.matches('#nz select, [data-wybor] select') && w.value && w.value !== '-' && w.value !== 'f') licz('zegarek: ' + w.options[w.selectedIndex].textContent.trim(), 'Wybrany zegarek'); });
+  })();
+
   document.addEventListener('DOMContentLoaded', () => {
     $$('[data-wybor]').forEach(pick);
     $$('[data-znak]').forEach(e => { e.innerHTML = LOGO + '<span>Graticule</span>'; });

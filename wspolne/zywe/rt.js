@@ -217,20 +217,32 @@ T.$iA = { $iA: class extends Ob { $iB(m, ms, p) { this.$iC(); const g = () => { 
 const wczytaj = () => { const L = []; for (const g of [R.$iD, R.$iE]) for (const k of Object.keys(g || {})) { obraz(g[k]); L.push(g[k].im.decode().then(() => { g[k].ok = 1; }, () => { })); } return Promise.all(L); };
 return { wczytaj, num, E, T, M, R, Ob, F, f, D, ch, add, sub, mul, div, mod, and, or, xor, shl, shr, neg, eq, ne, lt, gt, le, ge, er, dict, ix, sx, newa, newb, nw, sup, meth, has, inst, mix, lz, Dc, bmp, plotno };
 }
+// uruchomienie tarczy na wskazanym płótnie
+// historia, którą zegarek zbiera sam po kilku dniach noszenia: przykładowa
 const PRZED = {
 plasma: (E, Z) => {
 const H = Z.M.$aZz, d = E.czas(), dn = x => x.getFullYear() * 10000 + (x.getMonth() + 1) * 100 + x.getDate(), h = d.getHours(), m = d.getMinutes(), im = E.krokiG.map(k => Math.round(k > 1400 ? 14 : k > 900 ? 5 : 0));
 H.$cCj = true; if (!H.$jZ.length) { for (let i = 10; i > 0; i--) { const q = new Date(d.getTime() - i * 864e5), z = .75 + .35 * Math.abs(Math.sin(i * 2.1)); H.$jZ.push([dn(q), q.getDay() + 1, 0, ...E.krokiG.map((k, j) => Math.round(k * z * (.7 + .5 * Math.abs(Math.sin(i + j))))), ...im]); } H.$cCo = 10; }
 H.$aD = dn(d); H.$cCk = d.getDay() + 1; H.$cCl = 0; H.$cCm = Math.floor(d.getTime() / 1000);
 H.$bNT = E.krokiG.map((k, j) => j < h ? k : j === h ? Math.round(k * m / 60) : 0); H.$cCg = im.map((k, j) => j < h ? k : 0); H.$caX = H.$bNT.reduce((a, b) => a + b, 0); H.$cCn = H.$cCg.reduce((a, b) => a + b, 0);
+},
+'heartscape-pro': (E, Z) => {   // „Twoja norma” godzin: po kilku dniach noszenia, tu z przykładowej doby
+const D = Z.M.$iO, G = D.$dxd;
+const mi = Math.floor(E.czas().getTime() / 6e4); if (mi < D.$dxc) { D.$dxc = -1; D.$dxe = 0; D.$bbw = 0; D.$aZR = -1; D.$Uo = null; D.$dwT = -1; }   // na stronie czas można cofnąć: doba od nowa
+if (D.$dwT >= 0) for (let k = 0; k < 46; k++) { const m = 410 + k, x = k < 6 ? 96 + k * 6 : k < 38 ? 134 + 14 * Math.sin(k / 5) + (k % 12 > 8 ? 20 : 0) : 134 - (k - 37) * 6; D.$aq[((m - D.$dxl) % G + G) % G] = Math.round(x); }   // poranny bieg 6:50–7:35, żeby strefy miały co pokazać
+if (D.$dwZ === 0 || D.$dwT >= 0 || D.$Uo || D._dBs) return; D._dBs = 1;
+for (let h = 0; h < 24; h++) { let s = 0, c = 0; for (let q = 0; q < 4; q++) { let m = 0; for (let j = 0; j < 15; j++) for (let k = 0; k < D.$dxd; k += 1440) { const x = Z.num(D.$aq[(((h * 60 + q * 15 + j - D.$dxl) % D.$dxd) + D.$dxd + k) % D.$dxd]); if (x > m) m = x; } if (m) { s += m; c++; } } D.$aOP[h] = Math.round((c ? s / c : 60) * 10 * (.97 + .05 * Math.sin(h * 1.7))); D.$dxR[h] = 7; }
+D.$dxQ = 1e9; D.$bab();
 }
 };
+// tarcze, które czytają dobę historii po kawałku, potrzebują więcej klatek na start
+const KLATKI = { dualtrace: 6, 'heartscape-pro': 20 };
 window.zywa = function (slug, canvas, opcje) {
 const p0 = window.ZYWE[slug], p = opcje && opcje.war ? Object.assign({}, p0, window.ZYWE[opcje.war]) : p0, W = p.W, H = p.H || W, zi = new Date(2026, 0, 1).getTimezoneOffset(), le = new Date(2026, 6, 1).getTimezoneOffset();
 const E = Object.assign({ W, H, czas: () => new Date(), lat: 47.37, lon: -Math.max(zi, le) / 4 - 3, bat: 78, hr: 64, bb: 71, stres: 24, wys: 412, cisn: 101600, trend: 0, powiad: 2, temp: 14, pogoda: 1, wiatr: 3.4, wiatrK: 240, opad: 20, h24: true, imp: false, sub: p.sub !== undefined ? p.sub : W === 176 ? [113, 0, 62, 62] : null, ksz: p.ks ? { round: 1, rectangle: 3, semioctagon: 4 }[p.ks] : W === 176 ? 4 : W === H ? 1 : 3, bpp: p.bpp || (W === 176 ? 1 : 16), dot: p.dot ?? 1, czeka: 0, bledy: [] }, opcje);
 const dom = Object.assign({}, p.ust, slug === 'tactical-pro' ? { BaseMgrs: '33TTN7620053400', HHour: '16:00' } : null);
 E.ust = Object.assign({}, dom, opcje && opcje.ust);
-const Z = ZY(E); let app, view, dc, tyl, plan = 0, zyje = 1, jeszcze = 6;
+const Z = ZY(E); let app, view, dc, tyl, plan = 0, zyje = 1, jeszcze = Math.max(6, KLATKI[slug] || 0);
 canvas.width = W; canvas.height = H; const cx = canvas.getContext('2d', { willReadFrequently: p.bpp < 16 });
 /* ekran MIP: 64 barwy (fēnix, Forerunner) albo czerń i biel (Instinct), dokładnie tyle, ile ma zegarek */
 const L64 = new Uint8ClampedArray(256).map((v, i) => Math.round(i / 85) * 85);
@@ -248,6 +260,7 @@ const gotowa = Z.wczytaj().then(() => {          /* najpierw wszystkie kroje i o
 if (!zyje) return; app = E.app = Z.nw(K(Z.M)); app.$cr(null); const w = app.$cu(); view = Array.isArray(w) ? w[0] : w;
 view.$cD(dc); view.$cE(); rysuj(); E.skok = (E.skok || 0) + 700000; rysuj();
 });
+// barwa pozycji z listy ustawień (null = „jak motyw”)
 const barwa = (k, i) => {
 const M = Z.M; let c = null;
 if (slug === 'waypost') c = M.$iF.$iG(i, false);
@@ -260,8 +273,8 @@ return c === null ? null : c === -1 ? 'conic-gradient(#ff6f59,#ffd21f,#4cd964,#2
 };
 return {
 E, gotowa, bledy: E.bledy, set: p.set, dom, rysuj: popros, teraz: rysuj, tyl, barwa,
-ustaw(k, v) { if (typeof k === 'object') Object.assign(E.ust, k); else E.ust[k] = v; if (app) app.$ct(); jeszcze = 6; popros(); },
-dane(o) { Object.assign(E, o); E.skok = (E.skok || 0) + 700000; jeszcze = Math.max(jeszcze, slug === 'dualtrace' ? 6 : 1); popros(); },
+ustaw(k, v) { if (typeof k === 'object') Object.assign(E.ust, k); else E.ust[k] = v; if (app) app.$ct(); jeszcze = Math.max(6, KLATKI[slug] || 0); popros(); },
+dane(o) { Object.assign(E, o); E.skok = (E.skok || 0) + 700000; jeszcze = Math.max(jeszcze, KLATKI[slug] || 1); popros(); },
 koniec() { zyje = 0; E.koniec = 1; }
 };
 };

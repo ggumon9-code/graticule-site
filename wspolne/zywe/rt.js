@@ -1,6 +1,6 @@
 const BAZA = (() => {
 const FR = Math.fround;
-class Ob { $a() { return null; } $b(b) { return this === b; } $c() { return 'Obj'; } $d() { return 1; } }
+class Ob { $a() { return null; } $b(b) { return this === b; } $c() { return 'Obj'; } $d() { return 1; } $aFW() { const o = this; return Object.assign(new Ob(), { $g: () => o, $cce: () => true }); } }
 class F { constructor(v, d) { this.v = d ? v : FR(v); if (d) this.d = 1; } }
 const f = v => new F(v), D = v => new F(v, 1);
 class Ch { constructor(c) { this.c = c; } }
@@ -29,7 +29,7 @@ $g(k) { const v = this.m.get(kl(k)); return v === undefined ? null : v; } $h(k) 
 $j() { return [...this.m.keys()]; } $k() { return [...this.m.values()]; } $l() { return this.m.size; } $m() { return !this.m.size; } $n(k) { this.m.delete(kl(k)); return null; }
 }
 const dict = L => new Dict(L);
-const ix = (a, i) => { if (a instanceof Dict) return a.$g(i); const n = num(i), j = n < 0 ? a.length + n : n; if (j >= a.length || j < 0) throw new Er('indeks ' + j + '/' + a.length); return a[j]; };
+const ix = (a, i) => { if (a instanceof Dict) return a.$g(i); if (typeof i === 'string' && i[0] === '$' && a && typeof a === 'object' && !Array.isArray(a)) return a[i] === undefined ? null : a[i]; const n = num(i), j = n < 0 ? a.length + n : n; if (j >= a.length || j < 0) throw new Er('indeks ' + j + '/' + a.length); return a[j]; };
 const sx = (a, i, v) => { if (a instanceof Dict) return a.$i(i, v), v; const n = num(i), j = n < 0 ? a.length + n : n; if (j >= a.length || j < 0) throw new Er('indeks ' + j); return (a[j] = v); };
 const newa = n => new Array(num(n)).fill(null), newb = n => new Array(num(n)).fill(0);
 const nw = (K, ...a) => { const o = new K(); o.$a(...a); return o; };

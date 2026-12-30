@@ -1,5 +1,5 @@
 (function(){
-const {G,$,$$,foto,links,doba,zywo,face:f}=S,ops=f.slug==='tactical-ops',W=innerWidth>760,q=null;document.title=`${f.name}: Graticule watch face for Garmin`;
+const {G,$,$$,foto,links,doba,zywo,face:f}=S,ops=f.slug==='tactical-ops',W=innerWidth>760,q=null;
 const gr=S.grupy.find(x=>x[0]===f.g),L=G.faces.filter(x=>x.g===f.g&&(S.fit(x).ok||x===f)),li=L.indexOf(f),pod=[...L.slice(li+1),...L.slice(0,li)].slice(0,4);
 const rz=[...f.facts.map(([a,b])=>[b[0].toUpperCase()+b.slice(1),a]),['Price',S.price(f.app)+(f.app.price?', one purchase':'')],['Trial',f.trial?(f.trial.lite?'A free Lite version with fewer features':'Every feature free for 7 days, then a basic version'):f.app.price?'None':'Not needed, the face is free']];
 $('#tresc').innerHTML=`<section class="czolo"><div class="lewa"><div class="foto" id="sc"></div></div><div class="t"><div class="wst"><p class="rodz"><a href="/#catalogue">All faces</a><span aria-hidden="true"> / </span><a href="/#${gr[0]}">${gr[1]}</a></p><h1>${f.name}</h1><p>${f.line}</p><div class="akcje" id="akcje"></div></div><div id="panel" hidden></div></div></section>
@@ -15,8 +15,10 @@ if($('#pas'))foto($('#pas'),f.wide,W?'wide':'tall',null,`${f.name} in its settin
 if(ops)S.film($('.film'),'tactical-ops.mp4','film_tactical-ops.webp','Tactical Ops film, 47 seconds');
 /* pasek z ceną wchodzi, gdy główny przycisk zniknie u góry */
 const kasa=()=>{const t=S.fit(f),e='target="_blank" rel="noopener"',k=$('#kasa'),a=t.app||t.trial;k.hidden=!t.ok;if(!t.ok)return;k.innerHTML=`<b>${f.name}</b>${t.app&&t.trial?`<a class="proba" ${e} href="${t.trial.url}">${t.trial.lite?'Free Lite version':'Try it free'}</a>`:''}<a class="kup" ${e} href="${a.url}"><span>${a.price?'Buy in the store':'Get it free'}</span>${a.price?`<b>${S.price(a)}</b>`:''}</a>`};
-new IntersectionObserver(([x])=>{const j=!x.isIntersecting&&x.boundingClientRect.top<innerHeight/2;$('#kasa').classList.toggle('jest',j);$('#kasa').inert=!j},{rootMargin:`-${W?0:innerWidth*.88|0}px 0px 0px`}).observe($('#akcje'));
-const napisy=()=>{$('#akcje').innerHTML=links(f);kasa();$('#czy').textContent=S.dev&&S.dev.id!=='-'&&S.fit(f).ok?`Yes, it runs on your ${S.dev.label}`:'Which watches it runs on'};napisy();document.addEventListener('zegarek',()=>{napisy();foto1=false;if(P)zmien()});
+new IntersectionObserver(([x])=>{const j=!x.isIntersecting&&(!W||x.boundingClientRect.top<innerHeight/2);$('#kasa').classList.toggle('jest',j);$('#kasa').inert=!j},{rootMargin:`-${W?0:innerWidth*.88|0}px 0px 0px`}).observe($('#akcje'));
+/* na komputerze: kod do zeskanowania, bo tarczę instaluje się telefonem */
+const kod=()=>{const t=S.fit(f),a=t.app||t.trial;if(!W||!t.ok||!a)return;const d=document.createElement('div');d.className='qr';d.innerHTML=`<img src="/wspolne/qr/${a.url.split('/').pop().slice(0,8)}.svg" width="104" height="104" alt="QR code for ${f.name} in the Connect IQ Store"><span>Open it on your phone</span>`;$('#akcje').append(d)};
+const napisy=()=>{$('#akcje').innerHTML=links(f);kod();kasa();$('#czy').textContent=S.dev&&S.dev.id!=='-'&&S.fit(f).ok?`Yes, it runs on your ${S.dev.label}`:'Which watches it runs on'};napisy();document.addEventListener('zegarek',()=>{napisy();foto1=false;if(P)zmien()});
 const sc=$('#sc');let foto1=false,zakl='w';
 if(q){foto(sc,q.s,'tall',q.e,q.alt,true);return}
 /* ---------- żywy zegarek i panel ustawień ---------- */

@@ -27,9 +27,11 @@ const czas=()=>{const d=new Date();if(!teraz)d.setHours(min/60|0,min%60);return 
 const hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 try{for(const x of decodeURIComponent((location.hash.match(/look=(.+)/)||[])[1]||'').split('~')){const i=x.indexOf('.');if(i>0)ust[x.slice(0,i)]=JSON.parse(x.slice(i+1))}}catch(e){ust={}}
 const naj=()=>{const d=S.dev;return !foto1&&d&&d.id!=='-'&&S.fit(f).app&&G.zeg[d.id]&&P&&P.mod&&d.id in P.mod?d:null};
+/* Tactical Ops: przykładowe miejsce z południem słonecznym o 12:00, świt i zmierzch na pierścieniu na tej samej wysokości */
+const poludnie=()=>{const d=new Date(),B=(Math.floor((d-new Date(d.getFullYear(),0,1))/864e5)-80)*2*Math.PI/364;return -d.getTimezoneOffset()/4-(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))/4};
 /* zmiana zegarka: stary obraz zostaje, aż nowy jest gotowy; wybrany wygląd i godzina przechodzą dalej */
 async function zmien(){const n=++nr,d=naj(),st=Q;if(st){ust={};for(const k in st.E.ust)if(st.E.ust[k]!==st.dom[k])ust[k]=st.E.ust[k]}
- let x=null;const op=Object.assign({czas,ust},wsp);
+ let x=null;const op=Object.assign({czas,ust},ops?{lon:poludnie()}:{},wsp);
  if(d)x=await zywo.naZegarku(sc,f,d,op).catch(()=>null);
  else{const q=await zywo.start(oF,f,op).catch(()=>null);if(q)x={q,o:oF,w:null,P:window.ZYWE[f.slug]}}
  if(!x)return;if(n!==nr){x.q.koniec();if(x.w)x.w.remove();return}

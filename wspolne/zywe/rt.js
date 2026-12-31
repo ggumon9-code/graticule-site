@@ -255,6 +255,7 @@ E.maluje = 0; dc.$gW(); cx.drawImage(tyl, 0, 0); if (p.bpp < 16) mip(); if (E.po
 const popros = () => { if (!plan && !E.maluje) plan = requestAnimationFrame(rysuj); };
 E.odswiez = popros; E.gotowe = () => {};
 p.kod(Z, p.z); tyl = Z.plotno(W, H); dc = new Z.Dc(tyl);
+if (slug === 'tactical-field') { const sc = dc.$gS; dc.$gS = function (a, b) { this.wf = null; return sc.call(this, a, b); }; }   // 31.12.2026: na zegarku setColor po setFill znowu maluje swoją barwą; bez tego wskazówki były czarne
 const K = o => { for (const k of Object.keys(o)) { const v = o[k]; if (typeof v === 'function' && v.prototype instanceof Z.T.$cp.$cq) return v; } return null; };
 const gotowa = Z.wczytaj().then(() => {          /* najpierw wszystkie kroje i obrazki, potem pierwszy ekran */
 if (!zyje) return; app = E.app = Z.nw(K(Z.M)); app.$cr(null); const w = app.$cu(); view = Array.isArray(w) ? w[0] : w;

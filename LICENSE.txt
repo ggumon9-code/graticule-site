@@ -1,4 +1,4 @@
-Copyright (c) 2026 Larklock. All rights reserved.
+Copyright (c) 2027 Larklock. All rights reserved.
 
 The watch faces, their code, artwork, photographs and texts may not be copied, reused or redistributed.
 The fonts in wspolne/fonts are licensed separately under the SIL Open Font License 1.1 (see OFL.txt there).

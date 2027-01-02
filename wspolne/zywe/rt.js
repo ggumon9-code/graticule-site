@@ -61,6 +61,7 @@ const S = x => String(x);
 def(String.prototype, {
 $y() { return S(this).length; }, $c() { return S(this); }, $b(b) { return b === S(this); }, $x() { return S(this).toUpperCase(); }, $w() { return S(this).toLowerCase(); },
 $z(a, b) { const s = S(this), n = s.length; let p = a === null || a === undefined ? 0 : num(a), k = b === null || b === undefined ? n : num(b); if (p < 0) p += n; if (k < 0) k += n; if (p > n || p < 0) return null; return s.slice(p, Math.max(p, k)); },
+$ecz(r) { const v = parseInt(S(this), num(r)); return Number.isNaN(v) ? null : v; },
 $A(x) { const i = S(this).indexOf(str(x)); return i < 0 ? null : i; }, $p() { const v = parseInt(S(this), 10); return Number.isNaN(v) ? null : v; }, $q() { const v = parseFloat(S(this)); return Number.isNaN(v) ? null : f(v); },
 $B() { return [...S(this)].map(ch); }, $d() { let h = 0; for (const c of S(this)) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; return h; }, $C(b) { const a = S(this); return a < b ? -1 : a > b ? 1 : 0; }
 });
